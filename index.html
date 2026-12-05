@@ -138,26 +138,26 @@
 			//
 			// Update 1 — start of season (before/during registration):
 			//   Set registrationDate and numLectures. Leave firstLectureDate = null.
-			//   → Shows registration countdown + MIT/public buttons.
+			//   → Shows registration countdown + mailing list button.
 			//
 			// Update 2 — once YouTube premiere schedule is known:
 			//   Set firstLectureDate to the first premiere (weekly lectures follow automatically).
 			//   → Shows premiere countdown + subscribe button.
 			//
 			// Between updates 1 and 2 (in-person course running, no premieres yet):
-			//   firstLectureDate stays null → no countdown, MIT/public buttons only.
+			//   firstLectureDate stays null → no countdown, mailing list button only.
 			//
-			// After the last premiere: mailing list signup only (same URL as Everyone, relabeled; no MIT button).
+			// After the last premiere: mailing list signup only.
 			//
 			// Test phases with ?date=YYYY-MM-DD in the URL.
-      var registrationDate = new Date("January 05, 2026 13:00:00 GMT-05:00").getTime();
-			var firstLectureDate = new Date("March 30, 2026 10:00:00 GMT-04:00").getTime(); // null until premiere schedule is known
-			var numLectures = 9;
+      var registrationDate = new Date("January 04, 2027 14:00:00 GMT-05:00").getTime();
+			var firstLectureDate = null; // null until premiere schedule is known
+			var numLectures = 10;
 			var registrationHeader = "";
 			var registrationMIT = '<a class="btn-solid-reg page-scroll" href="https://student.mit.edu/cgi-bin/sfprwtrm.sh"><h4><i class="fas fa-graduation-cap"></i><emsp> Current MIT</h4>MIT Students only</a> &nbsp';  // https://studentformsandpetitions.mit.edu/sfp/student/myForms.htm  //https://student.mit.edu/cgi-bin/sfprwtrm.sh
 			// Same signup URL — labeled "Everyone" during registration, "Mailing list" after all premieres.
 			var registrationPublic = '<a class="btn-solid-reg page-scroll" href="http://eepurl.com/gQJo2D"><h4><i class="fas fa-globe-americas"></i><emsp> Everyone</h4>All: Public and MIT students</a> &nbsp';
-			var mailingList = '<h4>Everyone: signup for the mailing list for class updates</h4><a class="btn-solid-reg page-scroll" href="http://eepurl.com/gQJo2D"><h4><i class="fas fa-envelope"></i><emsp> Mailing list</h4>Sign up!</a> &nbsp';
+			var mailingList = '<a class="btn-solid-reg page-scroll" href="http://eepurl.com/gQJo2D"><h4><i class="fas fa-envelope"></i><emsp> Register today</h4></a> &nbsp';
 
 			function DeltaDateToString(deltaDate) {
 				if (deltaDate <= 0) return "";
@@ -197,31 +197,25 @@
 				}
 
 				if (registrationDistance > 0) {
-					  registrationCounter = "<h3>2026 lottery is now open! Signup today!</h3>"
+					  registrationCounter = "<h3>2027 edition starts in</h3>"
 							+ "<h3><highlight>"
 							+ DeltaDateToString(registrationDistance)
 							+"</highlight></h3>";
-	        document.getElementById("registration").innerHTML = registrationCounter + registrationMIT + registrationPublic;
+	        document.getElementById("registration").innerHTML = registrationCounter + mailingList;
 
 				} else if (showPremiere) {
-					registrationCounter = "<h3><highlight>2026 Edition is HERE!</highlight></h3>"
+					registrationCounter = "<h3><highlight>2027 Edition is HERE!</highlight></h3>"
 					       + "<h4>New Lecture Premiere: </h4><h3><highlight>"
                   + DeltaDateToString(nextLectureDate - now)
                   +"</highlight></h3>";
 
-					// var mailingListBtn = '<a class="btn-solid-reg page-scroll" href="http://eepurl.com/gQJo2D"><i class="fas fa-envelope"></i><emsp> JOIN MAILING LIST</a>';
 					var lecButton = '<a class="btn-solid-reg" href="https://www.youtube.com/watch?v=II4giR4vOOo&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI" target="_blank" rel="noopener noreferrer"><h4><i class="fas fa-play"></i><emsp> Watch</h4><h6>lecture videos</h6></a>';
 					var subButton = '<a class="btn-solid-reg" href="https://www.youtube.com/channel/UCtslD4DGH6PKyG_1gFAX7sg?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><h4><i class="fas fa-globe-americas"></i><emsp> Subscribe<br>for updates</h4></a>';
-					// document.getElementById("registration").innerHTML = registrationCounter + lecButton + "&emsp;" + subButton;
 					document.getElementById("registration").innerHTML = registrationCounter + "&emsp;" + subButton;
 
 				} else {
 				    clearInterval(x);
-					if (firstLectureDate) {
-						document.getElementById("registration").innerHTML = mailingList;
-					} else {
-						document.getElementById("registration").innerHTML = registrationMIT + registrationPublic;
-					}
+					document.getElementById("registration").innerHTML = mailingList;
 				}
 
 			}, 1000);
@@ -235,8 +229,8 @@
                 <div class="row">
                     <div class="col-lg-6">
                         <div class="text-container">
-                            <h1><highlight>MIT 6.S191</highlight></h1> <!-- MIT 6.S191 -->
-                            <h1>Introduction to<br>Deep Learning</h1>
+                            <h1>MIT</h1>
+                            <h1><highlight>Introduction to<br>Deep Learning</highlight></h1>
                             <h5>MIT's introductory program on deep learning methods with applications in <span id="js-rotating">vision, robotics, medicine, language, game play, art</span>, and more!</h5>
                         </div>
                     </div> <!-- end of col -->
@@ -318,24 +312,14 @@
 
 
 								<h5 class="text-center">
-									<!-- <highlight>Mon Jan 5 - Fri Jan 9, 2026</highlight><br> -->
-                  <highlight>Mon Mar 30 - Mon May 25, 2026</highlight><br>
-									Every Monday at 10am ET<br>
-									Every week!
+									<highlight>Mon Jan 4 - Fri Jan 8, 2027</highlight><br>
 								</h5>
 
-								<p class="text-center">
-									The 2026 in-person edition has completed and was held in MIT Room <a href="https://whereis.mit.edu/?go=32">32-123</a>. The online edition of the course is live on Monday at 10am ET, every week!
-                </p>
-                <p class="text-center">
-                  <a href="https://www.youtube.com/channel/UCtslD4DGH6PKyG_1gFAX7sg?sub_confirmation=1"><highlight>Subscribe here</highlight></a> to be notified when a new lecture is released!
-                </p>
-
-								<!-- <h5 class="text-center">
-									<highlight>Every day 1-4pm ET</highlight><br>
+								<h5 class="text-center">
+									<highlight>Every day 2-5pm ET</highlight><br>
 									<highlight>MIT Room <a href="https://whereis.mit.edu/?go=32">32-123</a></highlight><br>
 									<highlight>New lectures, competitions, &  prizes!</highlight>
-								<h5> -->
+								</h5>
 
 
 
@@ -355,8 +339,7 @@
                 <div class="col-lg-12">
                     <h2>Schedule</h2>
 										<h4 align="center">
-											<!-- <highlight>2026 edition live between Jan 5-9, 2026!</highlight> <br><i>Taught in-person at MIT &#8212; open-sourced to the world.</i> -->
-											New <highlight>lectures, slides, and labs</highlight> will be open-sourced every week starting <highlight>March 30 at 10AM ET</highlight>!
+											<highlight>2027 edition live between Jan 4-8, 2027!</highlight> <br><i>Taught in-person at MIT &#8212; open-sourced to the world.</i>
                     </h4>
 		    <br>
                 </div> <!-- end of col -->
@@ -378,18 +361,15 @@
                   <div class="col-md-1"></div>
                   <div class="col-md-8 v-center">
                     <div class="card card-lecture">
-                      <h5 class="card-title"><highlight>Intro to Deep Learning</highlight</h5>
+                      <h5 class="card-title"><highlight>Intro to Deep Learning</highlight></h5>
                     </div>
                   </div>
                 </div>
                 <div class="row card-lecture">
                   <div class="col-md-12">
                     <h6 class="card-title">Lecture 1</h6>
-										<!-- <i>Jan. 5, 2026</i> -->
-                    <i>Mar. 30, 2026</i>
-										<!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<!-- <p>[<a href='slides/6S191_MIT_DeepLearning_L1.pdf'>Slides</a>] [<b>Video</b>] <i>coming soon!</i></p> -->
-                    <p>[<a href='slides/6S191_MIT_DeepLearning_L1.pdf'>Slides</a>] [<a href="https://www.youtube.com/watch?v=II4giR4vOOo&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI">Video</a>] </p>
+                    <i>Jan. 4, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
                   </div>
                 </div>
               </div> <!-- end of Lecture 1 -->
@@ -413,11 +393,8 @@
                 <div class="row card-lecture">
                   <div class="col-md-12">
                     <h6 class="card-title">Lecture 2</h6>
-										<!-- <i>Jan. 5, 2026</i> -->
-                    <i>Apr. 6, 2026</i>
-										<!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<!-- <p>[<a href='slides/6S191_MIT_DeepLearning_L2.pdf'>Slides</a>] [<b>Video</b>] <i>coming soon!</i></p> -->
-                    <p>[<a href='slides/6S191_MIT_DeepLearning_L2.pdf'>Slides</a>] [<a href='https://www.youtube.com/watch?v=d02VkQ9MP44&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI'>Video</a>] </p>
+                    <i>Jan. 4, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
                   </div>
                 </div>
               </div> <!-- end of Lecture 2 -->
@@ -474,11 +451,8 @@
                 <div class="row card-lecture">
                   <div class="col-md-12">
                     <h6 class="card-title">Lecture 3</h6>
-										<!-- <i>Jan. 6, 2026</i> -->
-                    <i>Apr. 13, 2026</i>
-										<!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<!-- <p>[<a href='slides/6S191_MIT_DeepLearning_L3.pdf'>Slides</a>] [<b>Video</b>] <i>coming soon!</i></p> -->
-                    <p>[<a href='slides/6S191_MIT_DeepLearning_L3.pdf'>Slides</a>] [<a href='https://www.youtube.com/watch?v=pqIcoskUuWs&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI'>Video</a>] </p>
+                    <i>Jan. 5, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
                   </div>
                 </div>
               </div> <!-- end of Lecture 3 -->
@@ -503,11 +477,8 @@
                 <div class="row card-lecture">
                   <div class="col-md-12">
                     <h6 class="card-title">Lecture 4</h6>
-										<!-- <i>Jan. 6, 2026</i> -->
-                    <i>Apr. 20, 2026</i>
-										<!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<!-- <p>[<a href='slides/6S191_MIT_DeepLearning_L4.pdf'>Slides</a>] [<b>Video</b>] <i>coming soon!</i></p> -->
-                    <p>[<a href='slides/6S191_MIT_DeepLearning_L4.pdf'>Slides</a>] [<a href='https://www.youtube.com/watch?v=R8V8CbuxryI&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&index=4'>Video</a>] </p>
+                    <i>Jan. 5, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
                   </div>
                 </div>
               </div> <!-- end of Lecture 4 -->
@@ -567,11 +538,8 @@
                 <div class="row card-lecture">
                   <div class="col-md-12">
                     <h6 class="card-title">Lecture 5</h6>
-										<!-- <i>Jan. 7, 2026</i> -->
-                    <i>Apr. 27, 2026</i>
-										<!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<!-- <p>[<a href='slides/6S191_MIT_DeepLearning_L5.pdf'>Slides</a>] [<b>Video</b>] <i>coming soon!</i></p> -->
-                    <p>[<a href='slides/6S191_MIT_DeepLearning_L5.pdf'>Slides</a>] [<a href='https://www.youtube.com/watch?v=1ij3dweHu-0&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI'>Video</a>] </p>
+                    <i>Jan. 6, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
                   </div>
                 </div>
               </div> <!-- end of Lecture 5 -->
@@ -600,11 +568,8 @@
 								<div class="row card-lecture">
 									<div class="col-md-12">
 										<h6 class="card-title">Lecture 6</h6>
-										<!-- <i>Jan. 7, 2026</i> -->
-                    <i>May 4, 2026</i>
-										<!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<!-- <p>[<a href='slides/6S191_MIT_DeepLearning_L6.pdf'>Slides</a>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<p>[<a href='slides/6S191_MIT_DeepLearning_L6.pdf'>Slides</a>] [<a href='https://www.youtube.com/watch?v=ev7cLSd-ySE&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&index=87'>Video</a>] </p>
+                    <i>Jan. 6, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
 									</div>
 								</div>
 							</div> <!-- end of Lecture 6 -->
@@ -648,32 +613,28 @@
             <div class="row">
             
 
-              <!-- Lecture 9 -->
+              <!-- Lecture 7 -->
               <div class="col-md-4">
                 <div class="row">
                   <div class="col-md-2 v-center">
                     <div class="card card-lecture">
                       <div class="card-icon">
-                        <img src="images/thumb/brain.gif" alt="">
+                        <img src="images/thumb/mystery1.jpg" alt="">
                       </div>
                     </div>
                   </div>
                   <div class="col-md-1"></div>
                   <div class="col-md-8 v-center">
                     <div class="card card-lecture">
-                      <h5 class="card-title"><highlight>The Three Laws of AI</highlight></h5>
+                      <h5 class="card-title"><highlight>Guest Lecture</highlight></h5>
                     </div>
                   </div>
                 </div>
                 <div class="row card-lecture">
                   <div class="col-md-12">
                     <h6 class="card-title">Lecture 7</h6>
-										<!-- <i>Jan. 9, 2026</i> -->
-                    <i>May 11, 2026</i>
-										<!-- <p>[<a data-toggle="modal" data-target="#comet_modal">Info</a>] [<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> --> 
-										<p>[<a data-toggle="modal" data-target="#comet_modal">Info</a>] [<a href='slides/6S191_MIT_DeepLearning_L7.pdf'>Slides</a>] [<a href='https://www.youtube.com/watch?v=XKOpA7iaJvg&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI'>Video</a>] </p>
-										<!-- <p>[<a data-toggle="modal" data-target="#comet_modal">Info</a>] [<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
+                    <i>Jan. 7, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
                   </div>
                 </div>
               </div> <!-- end of Lecture 7 -->
@@ -685,27 +646,22 @@
 									<div class="col-md-2 v-center">
 										<div class="card card-lecture">
 											<div class="card-icon">
-												<img src="images/thumb/molecule.gif" alt="">
+												<img src="images/thumb/mystery2.jpg" alt="">
 											</div>
 										</div>
 									</div>
 									<div class="col-md-1"></div>
 									<div class="col-md-8 v-center">
 										<div class="card card-lecture">
-											<h5 class="card-title"><highlight>AI for Science</highlight></h5>
+											<h5 class="card-title"><highlight>Guest Lecture</highlight></h5>
 										</div>
 									</div>
 								</div>
 								<div class="row card-lecture">
 									<div class="col-md-12">
 										<h6 class="card-title">Lecture 8</h6>
-										<!-- <i>Jan. 8, 2026</i> -->
-                    <i>May 18, 2026</i>
-										<!-- <p>[<a data-toggle="modal" data-target="#themis_modal">Info</a>] [<a href='slides/6S191_MIT_DeepLearning_L5.pdf'>Slides</a>] [<a href="https://www.youtube.com/watch?v=kIiO4VSrivU&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&index=5">Video</a>]</p> -->
-										<!-- <p>[<a data-toggle="modal" data-target="#themis_modal">Info</a>] [<a href='slides/6S191_MIT_DeepLearning_L5.pdf'>Slides</a>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<p>[<a data-toggle="modal" data-target="#microsoft_modal">Info</a>] [<a href='slides/6S191_MIT_DeepLearning_L8.pdf'>Slides</a>] [<a href="https://www.youtube.com/watch?v=rZACoZD8AG8&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI">Video</a>]
-										<!-- <p>[<a data-toggle="modal" data-target="#microsoft_modal">Info</a>] [<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
+                    <i>Jan. 7, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
 									</div>
 								</div>
 							</div> <!-- end of Lecture 8 -->
@@ -748,84 +704,52 @@
                   <div class="col-md-2 v-center">
                     <div class="card card-lecture">
                       <div class="card-icon">
-                        <img src="images/thumb/rocket.gif" alt="">
+                        <img src="images/thumb/mystery3.jpg" alt="">
                       </div>
                     </div>
                   </div>
                   <div class="col-md-1"></div>
                   <div class="col-md-8 v-center">
                     <div class="card card-lecture">
-                      <h5 class="card-title"><highlight>Secrets to Massively Parallel Training</highlight></h5>
+                      <h5 class="card-title"><highlight>Guest Lecture</highlight></h5>
                     </div>
                   </div>
                 </div>
                 <div class="row card-lecture">
                   <div class="col-md-12">
                     <h6 class="card-title">Lecture 9</h6>
-										<!-- <i>Jan. 8, 2026</i> -->
-                    <i>May 25, 2026</i>
-										<!-- <p>[<a data-toggle="modal" data-target="#liquid_modal">Info</a>] [<a href='slides/6S191_MIT_DeepLearning_L8.pdf'>Slides</a>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<p>[<a data-toggle="modal" data-target="#liquid_modal">Info</a>] [<a href='slides/6S191_MIT_DeepLearning_L9.pdf'>Slides</a>] [<a href='https://www.youtube.com/watch?v=UZZD9d9YqnQ&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI'>Video</a>] </p>
-										<!-- <p>[<a data-toggle="modal" data-target="#liquid_modal">Info</a>] [<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-										<!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
+                    <i>Jan. 8, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
                   </div>
                 </div>
               </div> <!-- end of Lecture 9 -->
 
 
               <!-- Lecture 10 -->
-              <!-- <div class="col-md-4"> -->
-                <!-- <div class="row">
-                  <div class="col-md-2 v-center">
-                    <div class="card card-lecture">
-                      <div class="card-icon">
-                        <img src="images/thumb/work.jpg" alt="">
-                      </div>
-                    </div>
-                  </div> -->
-                  <!-- <div class="col-md-1"></div>
-                  <div class="col-md-8 v-center">
-                    <div class="card card-lecture">
-                      <h5 class="card-title"><highlight>Project Work</highlight></h5>
-                    </div>
-                  </div>
-                </div> -->
-                <!-- <div class="row card-lecture">
-                  <div class="col-md-12">
-                    <h6 class="card-title">Project Work</h6>
-										<i>Jan. 9, 2026</i> -->
-                    <!-- <i>May 5, 2025</i> -->
-			  							<!-- <p>[<a data-toggle="modal" data-target="#microsoft_modal">Info</a>] [<a href='slides/6S191_MIT_DeepLearning_L9.pdf'>Slides</a>] [<a href='https://www.youtube.com/watch?v=BCZ56MU-KhQ&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&index=9'>Video</a>]</p> -->
-                      <!-- <p>[<a data-toggle="modal" data-target="#microsoft_modal">Info</a>] [<a href='https://www.youtube.com/watch?v=SSzSOeGP87I&list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI&index=10'>Video</a>] </p> -->
-                      <!-- <p>[<a data-toggle="modal" data-target="#microsoft_modal">Info</a>] [<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p> -->
-                      <!-- <p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
-                  </div>
-                </div>
-              </div> end of Lecture 10 -->
-
-              <!-- Lab 5 -->
               <div class="col-md-4">
                 <div class="row">
                   <div class="col-md-2 v-center">
                     <div class="card card-lecture">
                       <div class="card-icon">
-                        <img src="images/thumb/work.jpg" alt="">
+                        <img src="images/thumb/mystery4.jpg" alt="">
                       </div>
                     </div>
                   </div>
                   <div class="col-md-1"></div>
                   <div class="col-md-8 v-center">
                     <div class="card card-lecture">
-                      <h5 class="card-title"><highlight>Project Work</highlight></h5>
+                      <h5 class="card-title"><highlight>Guest Lecture</highlight></h5>
                     </div>
                   </div>
                 </div>
                 <div class="row card-lecture">
                   <div class="col-md-12">
-                    <h6 class="card-title">Work on final projects!</h6>
+                    <h6 class="card-title">Lecture 10</h6>
+                    <i>Jan. 8, 2027</i>
+										<p>[<b>Slides</b>] [<b>Video</b>] <i>coming soon!</i></p>
                   </div>
                 </div>
-              </div> <!-- end of Lab 5 -->
+              </div> <!-- end of Lecture 10 -->
 
               <!-- Lab 5 -->
               <div class="col-md-4">
@@ -920,7 +844,7 @@
                     <div id="collapse_grade" class="collapse" role="tabpanel" aria-labelledby="headingOne1"
                       data-parent="#accordionEx">
                       <div class="card-body">
-                        In 2026, 6.S191 will be offered as a for-credit 3-unit MIT course and graded P/D/F based on completion of project proposal assignment.
+                        In 2027, 6.S191 will not be graded nor offered as a for-credit program. Past editions of 6.S191 have been offered as a 6 units course and graded P/D/F based on completion of project proposal assignment.
                       </div>
                     </div>
 
@@ -944,10 +868,8 @@
                     <div id="collapseTwo2" class="collapse" role="tabpanel" aria-labelledby="headingTwo2"
                       data-parent="#accordionEx">
                       <div class="card-body">
-                        Registration opens on Dec 1 at 9am. If you are a current MIT student please <a href="https://student.mit.edu/cgi-bin/sfprwtrm.sh">register here</a> after registration opens. You can specify if you want to take the course for credit or as a listener there.
-                        <!-- If you are a current MIT student please <a href="https://studentformsandpetitions.mit.edu/sfp/student/myForms.htm">register here</a>. You can do this by clicking "create new form" and selecting "Add Drop". Enter the subject information (6.S191) and 6 units when prompted. You can also specify if you want to be registered as a listener or regular student there. -->
-												<br><br>In addition, everyone interested in taking the course (MIT or not; and in-person or not), should also register on the <a href="http://eepurl.com/gQJo2D">internal registration</a> to receive updates.
-												<br><br>After the MIT program, the content will be open-sourced to the world. Again, please sign up for the <a href="http://eepurl.com/gQJo2D">internal registration</a> to receive updates when this occurs.
+                        There is no formal MIT registration this year. Everyone interested in taking the program (MIT or not; and in-person or not) should sign up for the <a href="http://eepurl.com/gQJo2D">mailing list</a> to receive updates.
+												<br><br>After the MIT program, the content will be open-sourced to the world. Again, please sign up for the <a href="http://eepurl.com/gQJo2D">mailing list</a> to receive updates when this occurs.
                         <!-- If you would like to receive course related updates and lecture materials please sign up for our <a href="http://eepurl.com/gQJo2D">mailing list</a>. -->
                       </div>
                     </div>
@@ -1054,7 +976,7 @@
                       <div class="card-body">
                         <p>
                           All materials are copyrighted and licensed under the <a href="https://github.com/MITDeepLearning/introtodeeplearning/blob/master/LICENSE.md">MIT license</a>. If you are an instructor and would like to use any materials from this program (slides, labs, code), you must add the following reference to each slide:
-                          <blockquote><b>&copy;	Alexander Amini and Ava Amini<br>MIT 6.S191: Introduction to Deep Learning<br><a href="http://introtodeeplearning.com">IntroToDeepLearning.com</a></b></blockquote>
+                          <blockquote><b>&copy;	Alexander Amini and Ava Amini<br>MIT Introduction to Deep Learning<br><a href="http://introtodeeplearning.com">IntroToDeepLearning.com</a></b></blockquote>
                         </p>
                       </div>
                     </div>
@@ -1068,7 +990,7 @@
                       <a class="collapsed" data-toggle="collapse" data-parent="#accordionEx2" href="#collapse_teaching"
                         aria-expanded="false" aria-controls="collapse_teaching">
                         <h5 class="mb-0 card-center">
-                          How can I help teach this class?
+                          How can I help teach this program?
                         </h5>
                       </a>
                     </div>
@@ -1102,7 +1024,7 @@
                       data-parent="#accordionEx2">
                       <div class="card-body">
                         <p>
-                          This class would not be possible without our amazing sponsors and has been sponsored by Google, IBM, NVIDIA, Microsoft, Amazon, LambdaLabs, Tencent AI, Ernst and Young, and Onepanel. If you are interested in becoming involved in this program as a sponsor please contact us at <b><a href="mailto:introtodeeplearning-staff@mit.edu">introtodeeplearning-staff@mit.edu</a></b>.
+                          This program would not be possible without our amazing sponsors and has been sponsored by Google, IBM, NVIDIA, Microsoft, Amazon, LambdaLabs, Tencent AI, Ernst and Young, and Onepanel. If you are interested in becoming involved in this program as a sponsor please contact us at <b><a href="mailto:introtodeeplearning-staff@mit.edu">introtodeeplearning-staff@mit.edu</a></b>.
                         </p>
                       </div>
                     </div>
@@ -1242,7 +1164,7 @@
             <div class="row">
                 <div class="col-lg-12">
                   <div class="subtitle card-center">
-                    <h3>Course Staff</h3>
+                    <h3>Program Staff</h3>
                   </div>
                 </div>
             </div>
@@ -1416,7 +1338,7 @@
                 <div class="col-md-4">
                     <div class="footer-col">
                         <h4>About!</h4>
-                        <p>6.S191 teaches the foundations of deep learning at MIT!</p>
+                        <p>MIT Deep Learning teaches the foundations of deep learning at MIT!</p>
                     </div>
                 </div> <!-- end of col -->
                 <div class="col-md-4">
@@ -1460,7 +1382,7 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-12">
-                    <p class="p-small">Copyright © MIT 6.S191. <a href="https://github.com/lengstrom/fast-style-transfer/">banner image</a></p>
+                    <p class="p-small">Copyright © MIT Deep Learning. <a href="https://github.com/lengstrom/fast-style-transfer/">banner image</a></p>
                 </div> <!-- end of col -->
             </div> <!-- enf of row -->
         </div> <!-- end of container -->
